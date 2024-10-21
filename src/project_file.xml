@@ -1,0 +1,74 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <UseWpf>true</UseWpf>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>LocalPilot</RootNamespace>
+    <AssemblyName>LocalPilot</AssemblyName>
+    
+    <!-- VSIX settings -->
+    <VSSDKBuildToolsAutoSetup>true</VSSDKBuildToolsAutoSetup>
+    <VsixDeployOnDebug>true</VsixDeployOnDebug>
+    <GeneratePkgDefFile>true</GeneratePkgDefFile>
+    
+    <!-- ── VSCT Command Table ────────────────────────────────────────────────── -->
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <NoWarn>$(NoWarn);MSB3277;VSSDK007;VSTHRD003</NoWarn>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
+    <IncludeAssemblyInVSIXContainer>true</IncludeAssemblyInVSIXContainer>
+    <CopyBuildOutputToOutputDirectory>true</CopyBuildOutputToOutputDirectory>
+    <CopyOutputSymbolsToOutputDirectory>true</CopyOutputSymbolsToOutputDirectory>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectCapability Include="CreateVsixContainer" />
+  </ItemGroup>
+
+  <!-- Retained from previous csproj for behavior parity -->
+  <ItemGroup>
+    <VSCTCompile Include="LocalPilotPackage.vsct">
+      <ResourceName>Menus.ctmenu</ResourceName>
+    </VSCTCompile>
+  </ItemGroup>
+
+  <!-- ── Manifest & Assets ─────────────────────────────────────────────────── -->
+  <ItemGroup>
+    <None Include="source.extension.vsixmanifest">
+      <SubType>Designer</SubType>
+    </None>
+    <Resource Include="Assets\Logo_Concept_Minimalist.png" />
+    <Content Include="Assets\Logo_Concept_Minimalist.png">
+      <IncludeInVSIX>true</IncludeInVSIX>
+    </Content>
+    <Content Include="Prompts\*.md">
+      <IncludeInVSIX>true</IncludeInVSIX>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Prompts\CompletionPrompt.md">
+      <IncludeInVSIX>true</IncludeInVSIX>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <!-- 🛡️ ATTENTION: System Exclusion for Absolute Autonomy -->
+  <ItemGroup>
+    <None Remove=".localpilot\**" />
+    <Compile Remove=".localpilot\**" />
+    <EmbeddedResource Remove=".localpilot\**" />
+    <Content Remove=".localpilot\**" />
+  </ItemGroup>
+
+  <!-- ── NuGet Packages ────────────────────────────────────────────────────── -->
+  <ItemGroup>
+    <PackageReference Include="17.0.439" Version="Community.VisualStudio.Toolkit.17" />
+    <PackageReference Include="Microsoft.VisualStudio.SDK" Version="17.15.40265" ExcludeAssets="runtime" />
+    <PackageReference Include="Microsoft.VSSDK.BuildTools" Version="17.6.37461" />
+    <PackageReference Include="Newtonsoft.Json" Version="14.1.4" />
+    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="7.0.1" />
+    <PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="5.1.1" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.8.1" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="3.7.0" />
+    <PackageReference Include="Microsoft.VisualStudio.LanguageServices" Version="4.7.0" />
+  </ItemGroup>
+</Project>
